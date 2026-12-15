@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page not found · Ramila Jean Carungay</title>
+  <style>
+    :root { color-scheme: dark; --background: #211638; --surface: #2b1e45; --accent: #a78bfa; --text: #f5f3ff; --muted: #bdb0cf; --border: #49375e; }
+    :root[data-theme="light"] { color-scheme: light; --background: #f5f3ff; --surface: #fff; --accent: #6944ad; --text: #211638; --muted: #6c5d7b; --border: #ddd3ec; }
+    * { box-sizing: border-box; }
+    body { display: grid; place-items: center; min-height: 100vh; margin: 0; padding: 16px; background: var(--background); color: var(--text); font: 1rem/1.6 var(--font-body, system-ui, sans-serif); }
+    main { width: min(100%, 480px); padding: clamp(22px, 6vw, 42px); background: var(--surface); border: 1px solid var(--border); border-radius: 12px; }
+    h1 { margin: 4px 0; font: 650 clamp(32px, 6vw, 46px)/1.16 var(--font-heading, Georgia, serif); letter-spacing: -.04em; }
+    p { color: var(--muted); }
+    .category { color: var(--accent); font-weight: 750; }
+    a { display: inline-block; color: var(--accent); font-weight: 700; text-underline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+  </style>
+  <script>
+    try {
+      if (localStorage.getItem('rjc-theme') === 'light') document.documentElement.dataset.theme = 'light';
+    } catch {}
+  </script>
+</head>
+<body>
+  <main>
+    <p class="category">404</p>
+    <h1>Page not found</h1>
+    <p>The page may have moved. Return to Ramila’s portfolio to keep browsing.</p>
+    <a id="home" href="./index.html">Back to Home</a>
+  </main>
+  <script>
+    // Find the portfolio home even if static hosting serves this page for a nested URL.
+    async function findHome() {
+      let directory = new URL('.', location.href);
+      while (true) {
+        const candidate = new URL('index.html', directory);
+        try {
+          const response = await fetch(candidate);
+          if (response.ok) {
+            const source = await response.text();
+            if (source.includes('name="portfolio-owner" content="Ramila Jean Carungay"')) {
+              document.getElementById('home').href = candidate.href;
+              const typography = document.createElement('link');
+              typography.rel = 'stylesheet';
+              typography.href = new URL('assets/css/variables.css', candidate).href;
+              document.head.append(typography);
+              return;
+            }
+          }
+        } catch {}
+        if (directory.pathname === '/') return;
+        directory = new URL('..', directory);
+      }
+    }
+    findHome();
+  </script>
+</body>
+</html>
