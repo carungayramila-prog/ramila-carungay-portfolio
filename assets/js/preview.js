@@ -179,7 +179,7 @@ export function createPreview(page) {
     history.replaceState(history.state, '', url);
 
     if (!dialog.open) dialog.showModal();
-    panel.scrollTop = 0;
+    body.scrollTop = 0;
     close.focus();
   }
 

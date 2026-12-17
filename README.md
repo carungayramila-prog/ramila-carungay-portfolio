@@ -4,13 +4,17 @@ A static portfolio for Ramila Jean Carungay, a third-year BS Information Technol
 
 ## Run locally
 
-Open this folder in VS Code and start a local HTTP server.
+Open the portfolio folder in VS Code. In the Explorer, right-click `index.html` and choose **Open with Live Server**. The same homepage is served directly at [127.0.0.1:5500](http://127.0.0.1:5500/).
+
+Live Server's **Go Live** button can open the active editor's HTML file. If a browser tab is still on `/404.html`, open the root URL. With Live Server running, VS Code's **Open Portfolio Home (Live Server)** launch configuration always opens the root URL regardless of the active editor.
+
+You can also serve the portfolio from this folder with Python.
 
 ```powershell
 python -m http.server 5500
 ```
 
-Visit [localhost:5500](http://localhost:5500). The JavaScript modules need an HTTP server. You can also use a VS Code static server or open the folder through Laragon’s local web server. With Laragon’s PHP available on your path, you can serve the same files with `php -S 127.0.0.1:5500`.
+The JavaScript modules need an HTTP server. You can also use Laragon’s local web server or run `php -S 127.0.0.1:5500` with Laragon’s PHP on your path.
 
 Dark mode is the default. The theme control sits below the navigation in the profile panel. Theme and grid/list view are saved in the current browser. Open portfolio search beside the wordmark or press **Ctrl+K** or **Cmd+K**. Inside the dialog, move through results with **Up/Down**, open one with **Enter**, and close with **Escape**. A back-to-top button appears after scrolling the content.
 
@@ -51,7 +55,7 @@ In `assets/js/config.js`, supply a public email address or a full profile URL un
 
 ## Deploy to GitHub Pages
 
-When ready to publish, create a GitHub repository and commit the portfolio files to its root. In the repository’s **Settings → Pages**, choose **Deploy from a branch**, select the branch and `/ (root)` as the source, and click **Save**. Check the deployed home page, direct page links, search links, and document paths. The site uses relative paths and supports project sites hosted under a repository name. [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Publish from `main` and `/ (root)` in **Settings → Pages → Deploy from a branch**. The repository root contains both `index.html` and `.nojekyll`, so Pages can serve the static files directly. Once Pages has published successfully, open the [portfolio site](https://carungayramila-prog.github.io/ramila-carungay-portfolio/). Page links and asset paths resolve inside the repository subdirectory. [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
 
 ## Asset licenses
 

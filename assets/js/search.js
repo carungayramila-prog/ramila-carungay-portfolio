@@ -85,6 +85,18 @@ export function setupSearch(triggers, drawer) {
   let returnFocus;
   let navigating = false;
   const visibleTrigger = () => triggers.find((trigger) => trigger.getClientRects().length);
+  const viewport = window.visualViewport;
+
+  function fitViewport() {
+    if (!dialog.open || !viewport) return;
+    dialog.style.setProperty('--search-viewport-height', viewport.height + 'px');
+    dialog.style.setProperty('--search-viewport-width', viewport.width + 'px');
+    dialog.style.setProperty('--search-viewport-top', viewport.offsetTop + 'px');
+    dialog.style.setProperty('--search-viewport-left', viewport.offsetLeft + 'px');
+  }
+
+  viewport?.addEventListener('resize', fitViewport);
+  viewport?.addEventListener('scroll', fitViewport);
 
   function display() {
     const query = input.value.trim();
@@ -143,6 +155,7 @@ export function setupSearch(triggers, drawer) {
     input.value = '';
     display();
     dialog.showModal();
+    fitViewport();
     input.focus();
   }
 

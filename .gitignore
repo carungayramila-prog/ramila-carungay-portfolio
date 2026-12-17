@@ -1,6 +1,8 @@
 .DS_Store
 Thumbs.db
-.vscode/
+.vscode/*
+!.vscode/settings.json
+!.vscode/launch.json
 .env
 .env.*
 __pycache__/

@@ -63,9 +63,8 @@ export function buildLayout(page) {
   const mobileTheme = iconButton('Switch to light mode', 'sun');
   mobileTheme.dataset.themeToggle = '';
   const mobileActions = node('div', 'mobile-actions');
-  mobileActions.append(mobileTheme, mobileSearch, menu);
+  mobileActions.append(mobileSearch, mobileTheme);
   mobileBar.append(menu, wordmark(), mobileActions);
-  mobileActions.replaceChildren(mobileSearch, mobileTheme);
 
   const panelContent = node('div', 'profile-content');
   const masthead = node('div', 'profile-masthead');
@@ -126,14 +125,22 @@ export function buildLayout(page) {
   drawer.id = 'navigation-drawer';
   drawer.setAttribute('aria-label', 'Portfolio navigation');
   document.body.append(drawer);
-  const compact = window.matchMedia('(max-width: 768px)');
+  const compact = window.matchMedia('(width < 768px), (width < 1024px) and (height < 480px) and (pointer: coarse)');
 
   function syncPanel() {
+    const focused = document.activeElement;
+    mobileBar.hidden = !compact.matches;
     if (compact.matches) {
       drawer.append(panelContent);
+      if (panelContent.contains(focused)) menu.focus({ preventScroll: true });
     } else {
       if (drawer.open) drawer.close();
       panel.append(panelContent);
+      if (panelContent.contains(focused) || mobileBar.contains(focused)) {
+        const target = focused.getClientRects().length ? focused : collapse;
+        target.focus({ preventScroll: true });
+      }
+      menu.setAttribute('aria-expanded', 'false');
     }
   }
 
@@ -146,11 +153,11 @@ export function buildLayout(page) {
   });
   close.addEventListener('click', () => drawer.close());
   drawer.addEventListener('click', (event) => {
-    if (event.target === drawer) drawer.close();
+    if (event.target === drawer || event.target.closest('a[href]')) drawer.close();
   });
   drawer.addEventListener('close', () => {
     menu.setAttribute('aria-expanded', 'false');
-    if (compact.matches && !document.querySelector('dialog[open]')) menu.focus();
+    if (compact.matches && !document.querySelector('dialog[open]')) menu.focus({ preventScroll: true });
   });
 
   const siteFooter = node('footer', 'site-footer');
@@ -180,7 +187,7 @@ export function setupBackToTop(main) {
   const panel = document.getElementById('content-panel');
   const control = iconButton('Back to top', 'arrow-up', 'back-to-top');
   control.hidden = true;
-  main.append(control);
+  panel.append(control);
 
   function update() {
     control.hidden = Math.max(panel.scrollTop, window.scrollY) < 320;
