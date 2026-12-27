@@ -48,9 +48,10 @@ export function safeUrl(value, scope = 'web') {
   if (!raw || /[\u0000-\u001f\u007f\\]/.test(raw) || raw.startsWith('//')) return '';
   try {
     if (scope === 'asset') {
-      if (!/^(?:\.\/)?assets\//.test(raw)) return '';
+      const directory = /^(?:\.\/)?(assets|Coursera Certificates|Chapter Report|Slide Reports)\//.exec(raw)?.[1];
+      if (!directory) return '';
       const url = new URL(raw, document.baseURI);
-      const base = new URL('assets/', document.baseURI);
+      const base = new URL(directory + '/', document.baseURI);
       return url.origin === base.origin && url.pathname.startsWith(base.pathname) ? url.href : '';
     }
     const url = new URL(raw);
@@ -138,7 +139,14 @@ export function fileFormat(path) {
   const extension = new URL(path).pathname.split('.').pop().toLowerCase();
   return /^(avif|gif|jpe?g|png|svg|webp|bmp|ico)$/.test(extension)
     ? 'Image'
-    : ['pdf', 'docx', 'pptx'].includes(extension) ? extension.toUpperCase() : '';
+    : ['mp4', 'webm', 'mov'].includes(extension) ? 'Video'
+      : ['pdf', 'docx', 'pptx'].includes(extension) ? extension.toUpperCase() : '';
+}
+
+export function durationLabel(seconds) {
+  if (!Number.isFinite(seconds) || seconds < 0) return '';
+  const total = Math.floor(seconds);
+  return Math.floor(total / 60) + ':' + String(total % 60).padStart(2, '0');
 }
 
 export function image(path, alt, className = '', eager = false, onError) {
@@ -154,29 +162,4 @@ export function image(path, alt, className = '', eager = false, onError) {
   }, { once: true });
   element.src = url;
   return element;
-}
-
-export function matchQuery(query, value) {
-  const terms = query.toLowerCase().trim().split(/\s+/).filter(Boolean);
-  const content = value.toLowerCase();
-  return terms.every((term) => content.includes(term));
-}
-
-export function highlight(value, query) {
-  const result = document.createDocumentFragment();
-  const terms = [...new Set(query.trim().split(/\s+/).filter(Boolean))]
-    .sort((first, second) => second.length - first.length)
-    .map((term) => term.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'));
-  if (!terms.length) {
-    result.append(value);
-    return result;
-  }
-  const pattern = new RegExp(terms.join('|'), 'gi');
-  let cursor = 0;
-  for (const match of value.matchAll(pattern)) {
-    result.append(value.slice(cursor, match.index), node('mark', '', match[0]));
-    cursor = match.index + match[0].length;
-  }
-  result.append(value.slice(cursor));
-  return result;
 }

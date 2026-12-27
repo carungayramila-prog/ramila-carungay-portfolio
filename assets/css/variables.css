@@ -1,114 +1,95 @@
 @font-face {
-  font-family: 'Poppins';
-  src: url('../fonts/Poppins-SemiBold.ttf') format('truetype');
-  font-weight: 600;
+  font-family: 'Cormorant Garamond';
+  src: url('../fonts/cormorant-garamond.woff2') format('woff2');
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
-
 @font-face {
-  font-family: 'Poppins';
-  src: url('../fonts/Poppins-Bold.ttf') format('truetype');
-  font-weight: 700;
-  font-style: normal;
+  font-family: 'Cormorant Garamond';
+  src: url('../fonts/cormorant-garamond-italic.woff2') format('woff2');
+  font-weight: 400 700;
+  font-style: italic;
   font-display: swap;
 }
-
 @font-face {
-  font-family: 'Poppins';
-  src: url('../fonts/Poppins-ExtraBold.ttf') format('truetype');
-  font-weight: 800;
+  font-family: 'DM Sans';
+  src: url('../fonts/dm-sans.woff2') format('woff2');
+  font-weight: 400 700;
   font-style: normal;
   font-display: swap;
 }
-
-@font-face {
-  font-family: 'Inter';
-  src: url('../fonts/inter-latin-wght-normal.woff2') format('woff2');
-  font-weight: 100 900;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: 'Plus Jakarta Sans';
-  src: url('../fonts/plus-jakarta-sans-latin-wght-normal.woff2') format('woff2');
-  font-weight: 200 800;
-  font-style: normal;
-  font-display: swap;
-}
-
 :root {
   color-scheme: dark;
-  --deep-purple: #211638;
-  --pink: #ec4899;
-  --soft-white: #f5f3ff;
-  --violet: #a78bfa;
-  --bg: var(--deep-purple);
-  --profile: #271b40;
-  --surface: #2b1e45;
-  --surface-raised: #382650;
-  --surface-soft: #302247;
-  --field: #24193c;
-  --accent: var(--violet);
-  --accent-hover: #c4b5fd;
-  --on-accent: var(--deep-purple);
-  --primary: var(--pink);
-  --primary-hover: #f36ab0;
-  --on-primary: var(--deep-purple);
-  --active: #38264e;
-  --tint: #352047;
-  --text: var(--soft-white);
-  --secondary: #ded5ee;
-  --muted: #bdb0cf;
-  --border: #49375e;
-  --input-border: #8d78a6;
-  --focus: var(--violet);
-  --portrait: #45204b;
-  --portrait-border: var(--violet);
-  --status-text: #dfd2ff;
-  --status-bg: #39254f;
-  --artwork-mat: var(--soft-white);
-  --artwork-contrast: #302047;
-  --artwork-caption: rgb(33 22 56 / 92%);
-  --scrim: rgb(16 8 30 / 76%);
-  --shadow: 0 16px 40px rgb(16 8 30 / 30%);
-  --font-body: 'Inter', system-ui, sans-serif;
-  --font-heading: 'Poppins', system-ui, sans-serif;
-  --profile-width: 264px;
-  --mobile-bar-height: 64px;
-  --content-max: 1180px;
-  --page-gutter: 32px;
-  --radius: 18px;
-  --radius-small: 10px;
+  --brand: #800020;
+  --highlight: #db657d;
+  --on-highlight: #190309;
+  --media-overlay: #70001c;
+  --media-hover: #970c32;
+  --media-bg: #101012;
+  --bg: #101012;
+  --profile: #19191b;
+  --surface: #19191b;
+  --surface-raised: #303033;
+  --surface-soft: #222225;
+  --field: #19191b;
+  --accent: #ffa5b8;
+  --accent-hover: #ffd6df;
+  --on-accent: #200109;
+  --primary: #940e32;
+  --primary-hover: #ac1c43;
+  --on-primary: #ffffff;
+  --active: #41222b;
+  --tint: #342026;
+  --text: #ffffff;
+  --secondary: #dfdbdd;
+  --muted: #c5c0c2;
+  --border: #50494c;
+  --input-border: #92868a;
+  --focus: #ff9bb1;
+  --portrait: #292528;
+  --portrait-border: #91606c;
+  --artwork-mat: #f4f3f3;
+  --footer-bg: #170e11;
+  --footer-text: #ffffff;
+  --scrim: rgb(0 0 0 / 78%);
+  --shadow: 0 15px 38px rgb(0 0 0 / 16%);
+  --font-body: 'DM Sans', system-ui, sans-serif;
+  --font-heading: 'Cormorant Garamond', Georgia, serif;
+  --header-height: 74px;
+  --content-max: 1200px;
+  --page-gutter: clamp(20px, 5.5vw, 78px);
+  --radius: 16px;
+  --radius-small: 9px;
   --quick: 150ms;
-  --standard: 240ms;
+  --standard: 220ms;
   --ease: cubic-bezier(.2, .7, .2, 1);
 }
-
 :root[data-theme='light'] {
   color-scheme: light;
-  --bg: var(--soft-white);
+  --highlight: var(--brand);
+  --on-highlight: #ffffff;
+  --bg: #ffffff;
   --profile: #ffffff;
   --surface: #ffffff;
-  --surface-raised: #fce7f3;
-  --surface-soft: #eee8fb;
+  --surface-raised: #f4ecee;
+  --surface-soft: #f7f5f6;
   --field: #ffffff;
-  --accent: #6944ad;
-  --accent-hover: #a51d65;
-  --on-accent: var(--soft-white);
-  --active: #eee5fc;
-  --tint: #f3e8f6;
-  --text: var(--deep-purple);
-  --secondary: #514461;
-  --muted: #6c5d7b;
-  --border: #ddd3ec;
-  --input-border: #8d78a6;
-  --focus: #6944ad;
-  --portrait: #fce7f3;
-  --portrait-border: var(--violet);
-  --status-text: #6944ad;
-  --status-bg: #eee5fc;
-  --scrim: rgb(33 22 56 / 58%);
-  --shadow: 0 16px 40px rgb(33 22 56 / 14%);
+  --accent: #800020;
+  --accent-hover: #560015;
+  --on-accent: #ffffff;
+  --primary: #800020;
+  --primary-hover: #610018;
+  --on-primary: #ffffff;
+  --active: #f4e4e8;
+  --tint: #f9edf0;
+  --text: #151416;
+  --secondary: #454044;
+  --muted: #625b5e;
+  --border: #dcd5d7;
+  --input-border: #97858b;
+  --focus: #920c32;
+  --portrait: #f3edef;
+  --portrait-border: #b99aa3;
+  --shadow: 0 15px 38px rgb(25 12 17 / 9%);
 }

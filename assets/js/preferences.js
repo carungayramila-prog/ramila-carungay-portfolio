@@ -15,6 +15,4 @@ window.portfolioStorage = {
   }
 };
 
-const root = document.documentElement;
-root.dataset.theme = window.portfolioStorage.get('theme') === 'light' ? 'light' : 'dark';
-root.classList.toggle('sidebar-collapsed', window.portfolioStorage.get('sidebar-collapsed') === 'true');
+document.documentElement.dataset.theme = window.portfolioStorage.get('theme') === 'dark' ? 'dark' : 'light';

@@ -1,62 +1,108 @@
-# Ramila Jean Carungay · Creative & Academic Portfolio
+# Ramila Jean Carungay - Portfolio
 
-A static portfolio for Ramila Jean Carungay, a third-year BS Information Technology student at Southern Leyte State University – Bontoc Campus. An independently scrollable profile panel sits beside the editorial pages on desktop and tablet. On mobile, the same profile and navigation open from the menu in the branding bar. The site uses HTML, CSS, vanilla JavaScript, and locally hosted Lucide icons and fonts.
+A static HTML, CSS, and vanilla JavaScript portfolio with three pages:
+
+- `index.html`: introduction, profile photo, and six graphic design studies with previews.
+- `certificates.html`: certificates, credentials, and document previews.
+- `reports.html`: AI Reports, including Chapter Reports and Slide Reports.
+
+Header and footer navigation use the same page definitions in `assets/js/navigation.js`.
 
 ## Run locally
 
-Open the portfolio folder in VS Code. In the Explorer, right-click `index.html` and choose **Open with Live Server**. The same homepage is served directly at [127.0.0.1:5500](http://127.0.0.1:5500/).
-
-Live Server's **Go Live** button can open the active editor's HTML file. If a browser tab is still on `/404.html`, open the root URL. With Live Server running, VS Code's **Open Portfolio Home (Live Server)** launch configuration always opens the root URL regardless of the active editor.
-
-You can also serve the portfolio from this folder with Python.
+Open `index.html` with VS Code Live Server, use Laragon, or serve this folder:
 
 ```powershell
 python -m http.server 5500
 ```
 
-The JavaScript modules need an HTTP server. You can also use Laragon’s local web server or run `php -S 127.0.0.1:5500` with Laragon’s PHP on your path.
+Open `http://127.0.0.1:5500/`. JavaScript modules need an HTTP server.
 
-Dark mode is the default. The theme control sits below the navigation in the profile panel. Theme and grid/list view are saved in the current browser. Open portfolio search beside the wordmark or press **Ctrl+K** or **Cmd+K**. Inside the dialog, move through results with **Up/Down**, open one with **Enter**, and close with **Escape**. A back-to-top button appears after scrolling the content.
+## Code structure
 
-## Edit personal information
+```text
+index.html / certificates.html / reports.html
+assets/
+  css/
+    variables.css     Fonts, colors, spacing, and theme tokens
+    layout.css        Shared header, menu, page container, and footer
+    components.css    Homepage and shared controls
+    collections.css   Collection cards and document previews
+    responsive.css    Screen and container breakpoints
+  js/
+    main.js           Page initialization
+    navigation.js     The three public pages and their labels
+    config.js         Profile and approved public social links
+    data.js           Homepage designs, certificates, and AI reports
+    home.js           Homepage and design gallery
+    layout.js         Shared navigation, portrait, footer, and back-to-top
+    library.js        Certificate/report definitions and report sections
+    collections.js    Collection rendering
+    preview.js        File previews and design image galleries
+    preferences.js    Browser preference storage
+    theme.js          Theme switching
+    motion.js         Accessible scroll reveals for static and filtered content
+    ui.js             Shared DOM, formatting, URL, and validation helpers
+  images/             Profile, design, certificate, and video thumbnails
+  documents/          Files used by published content
+  fonts/              Local fonts and licenses
+  icons/              Lucide sprite and license
+```
 
-The theme palette is defined in `assets/css/variables.css`: deep purple `#211638`, pink `#EC4899`, soft white `#F5F3FF`, and violet `#A78BFA`. Pink is used for primary buttons, violet for accents, and darker accent shades keep text readable in light mode.
+Original uploads remain in `Graphics Design Activity Outputs/`, `Coursera Certificates/`, `Chapter Report/`, and `profile.jpg`. The certificate gallery references the original Coursera PDFs; report players reference the original Chapter Report MP4 files. Lightweight thumbnails live under `assets/images/`.
 
-Open `assets/js/config.js`. Edit `introduction`, `about`, `interests`, `goals`, `aspirations`, and `contactMessage` there. Education timeline entries live in `assets/js/data.js`. The supplied dates and current college status are already populated.
+## Edit the profile
 
-Put the original profile photo in `assets/images/profile/` and set `photo` to its relative path, such as `assets/images/profile/ramila.webp`. Use `photoPosition` to adjust the 3:4 crop. An empty path or missing image shows the RJC placeholder in the profile panel.
+Edit `assets/js/config.js` for the introduction, name, student details, photo, and social links. The homepage profile card shows the complete photograph at its natural aspect ratio, with the existing name, student role, campus, and approved social links. It appears beside the introduction on desktop and above it on smaller screens. Keep public social links under `contact`; an entry appears only when its `approved` value is `true` and its URL is valid.
 
-For a public resume, add a PDF to `assets/documents/resume/` and set `resume` to its path. An empty path hides the viewer and actions.
+Light mode is the default. The footer includes the theme switch. Theme preferences are saved in the browser.
 
-## Add portfolio content
+## Edit portfolio content
 
-The CCNA Reports page has two separate sections: **Chapter Reports** and **Assigned Slide Reports**. Both use `reports.html` and the `reports` array in `assets/js/data.js`. Set `reportType: 'chapter'` or `reportType: 'assigned-slides'` on each entry, with documents under `assets/documents/reports/`. Entries without a type appear in Chapter Reports. IDs must be unique across both sections. The sections are directly linkable at `reports.html#chapter-reports` and `reports.html#assigned-slide-reports`; search, sorting, and filters apply to both report lists.
+Edit the exported arrays in `assets/js/data.js`. All entries need a unique stable `id` and a `title`. IDs start with a letter and use letters, digits, hyphens, or underscores. Dates accept `YYYY`, `YYYY-MM`, or `YYYY-MM-DD`; leave unknown dates blank.
 
-The Projects & Design collection includes six graphic design studies from the supplied activity outputs. The two supplied Intramurals poster PNGs are identical, so the gallery includes one poster entry. The original uploads remain in place; the site uses descriptive copies under `assets/images/projects/graphic-design/` and `assets/documents/projects/`. The three mockup preview images were rendered from the supplied PDF, which is also available to open and download. The profile uses `assets/images/profile/ramila.jpg`.
-
-Project entries can include `designType` (used by the design filter), `featured: true` (up to three homepage highlights), and `document` (the original artwork or PDF). For a design with multiple views, add `screenshots` with `path`, `alt`, and an optional `caption`. The project preview presents these as an image gallery. Leave unknown dates and software tools unset.
-
-In `assets/js/data.js`, add an object to the corresponding exported array. Use a unique, stable `id` made from letters, numbers, and single hyphens or underscores, starting with a letter. A `title` is required for collection and experience entries, while a `name` is required for skills. Use `YYYY`, `YYYY-MM`, or `YYYY-MM-DD` for known dates and leave unknown dates blank. Undated entries sort after dated entries.
-
-| Array | Supported fields beyond `id` and `title` | Where to put files |
+| Array | Where it appears | Useful fields |
 | --- | --- | --- |
-| `projects` | `thumbnail`, `thumbnailAlt`, `description`, `technologies` (array of names), `category`, `date`, `screenshots` (array of objects with `path` and `alt`), `documentation` (public URL or local file), `github`, `demo` | `assets/images/projects/` or a folder under `assets/documents/` for documentation |
-| `reports` | `subject`, `category`, `chapter` (number or text), `academicYear`, `semester`, `description`, `date`, `thumbnail`, `thumbnailAlt`, `document` | `assets/documents/reports/` |
-| `activities` | `subject`, `category`, `description`, `date`, `thumbnail`, `thumbnailAlt`, `document` | `assets/documents/activities/` |
-| `certificates` | `organization`, `category`, `date` (issue date), `description`, `credential`, `thumbnail`, `thumbnailAlt`, `document` | `assets/documents/certificates/` or `assets/images/certificates/` |
-| `experience` | `category`, `organization`, `date`, `description` | — |
-| `skills` | `name` (replaces `title`), `category`, `description` | — |
+| `projects` | Home design gallery | `description`, `category`, `designType`, `thumbnail`, `thumbnailAlt`, `document`, `featured`, `screenshots` |
+| `certificates` | Certificates | `organization`, `category`, `date`, `description`, `credential`, `thumbnail`, `thumbnailAlt`, `document` |
+| `reports` | AI Reports | `reportType`, `subject`, `category`, `chapter`, `academicYear`, `semester`, `description`, `date`, `thumbnail`, `thumbnailAlt`, `document`, `video`, `duration` (seconds) |
 
-Local media and documents use paths relative to the portfolio folder. File type is read from the document extension. PDFs and images can be previewed, while DOCX and PPTX files have download actions. A certificate image supplied as `document` can also serve as the thumbnail. Provide meaningful alt text for screenshots and any thumbnails that convey information beyond the adjacent title. Filters are generated from the data, and an entry can be linked directly with an address such as `reports.html?item=your-report-id`.
+Home shows all design studies, with featured entries first. A design with multiple views uses `screenshots: [{ path, alt, caption }]`. Open a specific design with `index.html?item=design-id`.
 
-## Enable approved contact methods
+The galleries include six Coursera certificates, eleven chapter videos, and eleven slide presentations. Each report section follows the chapter order in the supplied filenames.
 
-In `assets/js/config.js`, supply a public email address or a full profile URL under `profile.contact`. Set that entry’s `approved` value to `true` only after confirming it is intended for public publication. The profile panel’s Facebook link uses the same setting as the Contact page and opens the approved Facebook URL in a new tab. Keep unapproved information out of the source files. Review each public photo and document, including its metadata, for personal or academic information before copying it into the project.
+Example certificate:
 
-## Deploy to GitHub Pages
+```js
+{
+  id: 'course-certificate',
+  title: 'Course title',
+  organization: 'Issuing organization',
+  category: 'Online course',
+  document: 'assets/documents/certificates/course-certificate.pdf'
+}
+```
 
-Publish from `main` and `/ (root)` in **Settings → Pages → Deploy from a branch**. The repository root contains both `index.html` and `.nojekyll`, so Pages can serve the static files directly. Once Pages has published successfully, open the [portfolio site](https://carungayramila-prog.github.io/ramila-carungay-portfolio/). Page links and asset paths resolve inside the repository subdirectory. [GitHub Pages documentation](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
+Reports use `reportType: 'chapter'` or `reportType: 'assigned-slides'`. Entries without a type appear in Chapter Reports. Put files under `assets/documents/reports/`. The sections can be linked at `reports.html#chapter-reports` and `reports.html#assigned-slide-reports`; individual entries use `reports.html?item=report-id`.
+
+Local file paths are relative to the project root. The allowed directories are `assets/`, `Coursera Certificates/`, `Chapter Report/`, and `Slide Reports/`; paths must resolve within the specified directory on the same origin. PDFs and images support previews. MP4, WebM, and MOV sources are handled as videos, subject to the browser supporting their codecs; other supported office documents offer downloads. Give informative thumbnails and screenshots meaningful alt text.
+
+## Deploy
+
+Deploy the project root as a static site. For GitHub Pages, publish the root directory of the chosen branch. The root contains `index.html` and `.nojekyll`; links and assets use relative paths so the site can run under a repository subdirectory.
 
 ## Asset licenses
 
-Lucide icons are bundled with their license in `assets/icons/`. Playfair Display and Plus Jakarta Sans are bundled with their respective licenses in `assets/fonts/`.
+Lucide's license is in `assets/icons/`. Font licenses are in `assets/fonts/`. The current interface uses Cormorant Garamond and DM Sans, with their licenses alongside the font files. The other supplied fonts remain available.
+
+## Visual design
+
+The interface uses maroon (#800020), black, and white. It uses the same locally hosted Cormorant Garamond and DM Sans fonts, with the supplied font licenses retained. Home opens with a large serif portfolio title and two collection cards; the existing profile, original introduction, academic information, and six designs remain below. Collection pages use neutral heading bands, item counters, framed galleries, and a dark footer. Both collections display a responsive grid in portfolio order. The reference project is read-only and remains unchanged.
+
+Certificate cards preserve the source artwork aspect ratio. Report cards use opening-slide thumbnails, play overlays, and source durations. Native video controls support keyboard use, seeking, and full-screen playback where the browser permits it. Media loads only when its modal is opened, and closing a report pauses playback. Videos and PDFs keep open/download actions. For a new report video, set `video` to its local path, `thumbnail` to an image, and `duration` to known seconds; do not guess a chapter number.
+
+Page entry, card hover, modal transitions, and one-time scroll reveals use short opacity/transform animations. Supported browsers also use native page view transitions. Reduced-motion preferences disable movement, and content stays visible if animation APIs are unavailable. Gallery images are lazy-loaded; the profile photo loads eagerly, and the main fonts are preloaded.
+
+## Verification
+
+The project is static and has no package install or build step. Browser checks cover all three routes, navigation in the header and footer, eight viewport widths (320px through 1920px), six design galleries, six original certificate PDFs, all eleven report players, deep links, responsive grids, saved themes, keyboard interactions, reduced motion, and failed asset requests. Source documents and videos are retained in their original directories.
